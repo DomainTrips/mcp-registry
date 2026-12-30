@@ -1,0 +1,32 @@
+name: domaintrips
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: devops
+  tags:
+    - domains
+    - dns
+    - ssl
+    - security
+    - seo
+    - remote
+about:
+  title: DomainTrips
+  description: |-
+    Digital infrastructure intelligence for AI agents: WHOIS, DNS, SSL, email, security and SEO checks for any domain, graded with plain fixes.
+
+    Look up registration dates, DNS records and propagation, certificates and TLS grades, security headers, IP location and hosting, SEO tags, redirects, sitemaps, SPF, DKIM and DMARC, phishing and malware risk, and tech stack. Graded checks return a score, a letter grade and findings with plain-English fixes, so an agent can explain what is wrong and how to repair it.
+  icon: https://www.google.com/s2/favicons?domain=domaintrips.com&sz=64
+remote:
+  transport_type: streamable-http
+  url: https://api.domaintrips.com/v1/mcp
+  headers:
+    Authorization: Bearer ${DOMAINTRIPS_API_KEY}
+config:
+  description: Configure your DomainTrips API key
+  secrets:
+    - name: domaintrips.api_key
+      env: DOMAINTRIPS_API_KEY
+      example: <YOUR_API_KEY>
+      description: Create a free key at https://domaintrips.com/api-keys
